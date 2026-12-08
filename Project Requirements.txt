@@ -1,0 +1,26 @@
+Project Requirements
+
+Project Access for different roles
+
+1. Guest User (Without Login)
+
+a. Access Home page
+b. See All Blog Post
+c. Read Individual blog details
+d. Read Comments on blogs
+e. Do not create or comment post
+
+2. Registered User
+
+a. Login and Signup
+b. Create new Blog post
+c. Edit and delete own post
+d. comment on any post
+e. delete own comments on any post
+
+3. Admin
+
+a. See all post
+b. Delete any post
+c. See all registered User
+d. Comment and post like normal user
