@@ -10,3 +10,7 @@ spring:
       ddl-auto: update
 server:
   port: 8080
+jwt:
+  secret: n/BcSh5t7+V+4pl5WvCSuhIAJmVMFff/9m0g9fLGPS0=
+  issuer: coderarmy-api
+  expiry: 900
