@@ -62,18 +62,20 @@ public class GlobalExceptionHandler {
                 .body(validationExceptionResponseDto);
     }
 
-    @ExceptionHandler(AccessDeniedException.class)
-    public ResponseEntity<ExceptionResponseDto> accessDeniedException(AccessDeniedException ex, HttpServletRequest request){
-        ExceptionResponseDto exceptionResponseDto = new ExceptionResponseDto(
+    @ExceptionHandler(org.springframework.security.access.AccessDeniedException.class)
+    public ResponseEntity<ExceptionResponseDto> handleSpringAccessDenied(
+            org.springframework.security.access.AccessDeniedException ex,
+            HttpServletRequest request) {
+
+        ExceptionResponseDto response = new ExceptionResponseDto(
                 LocalDateTime.now(),
                 HttpStatus.FORBIDDEN.value(),
                 HttpStatus.FORBIDDEN.getReasonPhrase(),
-                ex.getMessage(),
+                "You are not authorized to access this resource",
                 request.getRequestURI()
         );
-        return ResponseEntity
-                .status(HttpStatus.FORBIDDEN)
-                .body(exceptionResponseDto);
+
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(response);
     }
 
     @ExceptionHandler(DuplicateResourceException.class)

@@ -8,6 +8,7 @@ import com.example.blog_management.exception.ResourceNotFoundException;
 import com.example.blog_management.exception.UserNotFoundException;
 import com.example.blog_management.user.User;
 import com.example.blog_management.user.UserRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -105,5 +106,12 @@ public class PostService {
             throw new AccessDeniedException("You are not authorized to delete this post");
         }
         postRepository.delete(postToDelete);
+    }
+
+    @Transactional
+    public void deletePostByAdmin(Long id){
+        Post post = postRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Post not found"));
+        postRepository.delete(post);
     }
 }
